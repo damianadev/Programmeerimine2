@@ -5,6 +5,8 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using Microsoft.VisualBasic;
+using KooliProjekt.Application.Authentication;
+
 namespace KooliProjekt.Application.Data
 {
     public class SeedData
@@ -31,248 +33,248 @@ namespace KooliProjekt.Application.Data
             {
                 new User
                 {
-                    UserName = "Alexander Miller",
-                    Email = "alexander.miller@example.com",
+                    UserName = "Admin",
+                    Email = "Admin@example.com",
                     IsAdmin = true,
-                    Password = "AlexMiller2026!"
+                    Password = PasswordHelper.Hash("Admin!")
                 },
                 new User
                 {
                     UserName = "Emma Johnson",
                     Email = "emma.johnson@example.com",
                     IsAdmin = true,
-                    Password = "EmmaJohnson2026!"
+                    Password = PasswordHelper.Hash("EmmaJohnson2026!")
                 },
                 new User
                 {
-                    UserName = "Daniel Wilson",
-                    Email = "daniel.wilson@example.com",
-                    IsAdmin = true,
-                    Password = "DanielWilson2026!"
+                    UserName = "NotAdmin",
+                    Email = "Not.Admin@example.com",
+                    IsAdmin = false,
+                    Password = PasswordHelper.Hash("NotAdmin!")
                 },
                 new User
                 {
                     UserName = "Olivia Brown",
                     Email = "olivia.brown@example.com",
                     IsAdmin = true,
-                    Password = "OliviaBrown2026!"
+                    Password = PasswordHelper.Hash("OliviaBrown2026!")
                 },
                 new User
                 {
                     UserName = "Michael Davis",
                     Email = "michael.davis@example.com",
                     IsAdmin = true,
-                    Password = "MichaelDavis2026!"
+                    Password = PasswordHelper.Hash("MichaelDavis2026!")
                 },
                 new User
                 {
                     UserName = "Sophia Martin",
                     Email = "sophia.martin@example.com",
                     IsAdmin = true,
-                    Password = "SophiaMartin2026!"
+                    Password = PasswordHelper.Hash("SophiaMartin2026!")
                 },
                 new User
                 {
                     UserName = "James Anderson",
                     Email = "james.anderson@example.com",
                     IsAdmin = true,
-                    Password = "JamesAnderson2026!"
+                    Password = PasswordHelper.Hash("JamesAnderson2026!")
                 },
                 new User
                 {
                     UserName = "Isabella Taylor",
                     Email = "isabella.taylor@example.com",
                     IsAdmin = true,
-                    Password = "IsabellaTaylor2026!"
+                    Password = PasswordHelper.Hash("IsabellaTaylor2026!")
                 },
                 new User
                 {
                     UserName = "William Thomas",
                     Email = "william.thomas@example.com",
                     IsAdmin = true,
-                    Password = "WilliamThomas2026!"
+                    Password = PasswordHelper.Hash("WilliamThomas2026!")
                 },
                 new User
                 {
                     UserName = "Ava Jackson",
                     Email = "ava.jackson@example.com",
                     IsAdmin = false,
-                    Password = "AvaJackson2026!"
+                    Password = PasswordHelper.Hash("AvaJackson2026!")
                 },
                 new User
                 {
                     UserName = "Benjamin White",
                     Email = "benjamin.white@example.com",
                     IsAdmin = false,
-                    Password = "BenjaminWhite2026!"
+                    Password = PasswordHelper.Hash("BenjaminWhite2026!")
                 },
                 new User
                 {
                     UserName = "Mia Harris",
                     Email = "mia.harris@example.com",
                     IsAdmin = false,
-                    Password = "MiaHarris2026!"
+                    Password = PasswordHelper.Hash("MiaHarris2026!")
                 },
                 new User
                 {
                     UserName = "Lucas Clark",
                     Email = "lucas.clark@example.com",
                     IsAdmin = false,
-                    Password = "LucasClark2026!"
+                    Password = PasswordHelper.Hash("LucasClark2026!")
                 },
                 new User
                 {
                     UserName = "Charlotte Lewis",
                     Email = "charlotte.lewis@example.com",
                     IsAdmin = false,
-                    Password = "CharlotteLewis2026!"
+                    Password = PasswordHelper.Hash("CharlotteLewis2026!")
                 },
                 new User
                 {
                     UserName = "Henry Walker",
                     Email = "henry.walker@example.com",
                     IsAdmin = false,
-                    Password = "HenryWalker2026!"
+                    Password = PasswordHelper.Hash("HenryWalker2026!")
                 },
                 new User
                 {
                     UserName = "Amelia Hall",
                     Email = "amelia.hall@example.com",
                     IsAdmin = false,
-                    Password = "AmeliaHall2026!"
+                    Password = PasswordHelper.Hash("AmeliaHall2026!")
                 },
                 new User
                 {
                     UserName = "Sebastian Allen",
                     Email = "sebastian.allen@example.com",
                     IsAdmin = false,
-                    Password = "SebastianAllen2026!"
+                    Password = PasswordHelper.Hash("SebastianAllen2026!")
                 },
                 new User
                 {
                     UserName = "Harper Young",
                     Email = "harper.young@example.com",
                     IsAdmin = false,
-                    Password = "HarperYoung2026!"
+                    Password = PasswordHelper.Hash("HarperYoung2026!")
                 },
                 new User
                 {
                     UserName = "Jack Hernandez",
                     Email = "jack.hernandez@example.com",
                     IsAdmin = false,
-                    Password = "JackHernandez2026!"
+                    Password = PasswordHelper.Hash("JackHernandez2026!")
                 },
                 new User
                 {
                     UserName = "Evelyn King",
                     Email = "evelyn.king@example.com",
                     IsAdmin = false,
-                    Password = "EvelynKing2026!"
+                    Password = PasswordHelper.Hash("EvelynKing2026!")
                 },
                 new User
                 {
                     UserName = "Theodore Wright",
                     Email = "theodore.wright@example.com",
                     IsAdmin = false,
-                    Password = "TheodoreWright2026!"
+                    Password = PasswordHelper.Hash("TheodoreWright2026!")
                 },
                 new User
                 {
                     UserName = "Abigail Lopez",
                     Email = "abigail.lopez@example.com",
                     IsAdmin = false,
-                    Password = "AbigailLopez2026!"
+                    Password = PasswordHelper.Hash("AbigailLopez2026!")
                 },
                 new User
                 {
                     UserName = "Samuel Hill",
                     Email = "samuel.hill@example.com",
                     IsAdmin = false,
-                    Password = "SamuelHill2026!"
+                    Password = PasswordHelper.Hash("SamuelHill2026!")
                 },
                 new User
                 {
                     UserName = "Ella Scott",
                     Email = "ella.scott@example.com",
                     IsAdmin = false,
-                    Password = "EllaScott2026!"
+                    Password = PasswordHelper.Hash("EllaScott2026!")
                 },
                 new User
                 {
                     UserName = "David Green",
                     Email = "david.green@example.com",
                     IsAdmin = false,
-                    Password = "DavidGreen2026!"
+                    Password = PasswordHelper.Hash("DavidGreen2026!")
                 },
                 new User
                 {
                     UserName = "Grace Adams",
                     Email = "grace.adams@example.com",
                     IsAdmin = false,
-                    Password = "GraceAdams2026!"
+                    Password = PasswordHelper.Hash("GraceAdams2026!")
                 },
                 new User
                 {
                     UserName = "Joseph Baker",
                     Email = "joseph.baker@example.com",
                     IsAdmin = false,
-                    Password = "JosephBaker2026!"
+                    Password = PasswordHelper.Hash("JosephBaker2026!")
                 },
                 new User
                 {
                     UserName = "Chloe Gonzalez",
                     Email = "chloe.gonzalez@example.com",
                     IsAdmin = false,
-                    Password = "ChloeGonzalez2026!"
+                    Password = PasswordHelper.Hash("ChloeGonzalez2026!")
                 },
                 new User
                 {
                     UserName = "Matthew Nelson",
                     Email = "matthew.nelson@example.com",
                     IsAdmin = false,
-                    Password = "MatthewNelson2026!"
+                    Password = PasswordHelper.Hash("MatthewNelson2026!")
                 },
                 new User
                 {
                     UserName = "Lily Carter",
                     Email = "lily.carter@example.com",
                     IsAdmin = false,
-                    Password = "LilyCarter2026!"
+                    Password = PasswordHelper.Hash("LilyCarter2026!")
                 },
                 new User
                 {
                     UserName = "Andrew Mitchell",
                     Email = "andrew.mitchell@example.com",
                     IsAdmin = false,
-                    Password = "AndrewMitchell2026!"
+                    Password = PasswordHelper.Hash("AndrewMitchell2026!")
                 },
                 new User
                 {
                     UserName = "Zoe Perez",
                     Email = "zoe.perez@example.com",
                     IsAdmin = false,
-                    Password = "ZoePerez2026!"
+                    Password = PasswordHelper.Hash("ZoePerez2026!")
                 },
                 new User
                 {
                     UserName = "Christopher Roberts",
                     Email = "christopher.roberts@example.com",
                     IsAdmin = false,
-                    Password = "ChristopherRoberts2026!"
+                    Password = PasswordHelper.Hash("ChristopherRoberts2026!")
                 },
                 new User
                 {
                     UserName = "Natalie Turner",
                     Email = "natalie.turner@example.com",
                     IsAdmin = false,
-                    Password = "NatalieTurner2026!"
+                    Password = PasswordHelper.Hash("NatalieTurner2026!")
                 },
                 new User
                 {
                     UserName = "Ryan Phillips",
                     Email = "ryan.phillips@example.com",
                     IsAdmin = false,
-                    Password = "RyanPhillips2026!"
+                    Password = PasswordHelper.Hash("RyanPhillips2026!")
                 }
             };
             context.Users.AddRange(users);
