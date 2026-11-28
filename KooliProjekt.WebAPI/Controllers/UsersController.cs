@@ -6,7 +6,7 @@ using Microsoft.Identity.Client;
 
 namespace KooliProjekt.WebAPI.Controllers
 {
-    public class UsersController : ApiControllerBase
+    public class UsersController : AdminApiControllerBase
     {
         private readonly IMediator _mediator;
 
