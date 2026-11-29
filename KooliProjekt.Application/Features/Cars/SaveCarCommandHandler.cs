@@ -42,7 +42,7 @@ namespace KooliProjekt.Application.Features.Cars
             }
 
             list.Id = request.Id;
-            list.ReservationNo = request.ReservationNo;
+            list.IsReserved = request.IsReserved;
             list.CarModelId = request.CarModelId;
 
 

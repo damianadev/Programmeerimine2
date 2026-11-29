@@ -13,6 +13,6 @@ namespace KooliProjekt.Application.Data
         [Required]
         [StringLength(25)]
         public string Name { get; set; }
-
+        public ICollection<CarModel> CarModels { get; set; } = new List<CarModel>();
     }
 }

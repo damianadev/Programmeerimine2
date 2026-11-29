@@ -21,5 +21,8 @@ namespace KooliProjekt.Application.Data
 
         public int ReservationId { get; set; }
 
+        [Required]
+        public Reservation Reservation { get; set; }
+
     }
 }

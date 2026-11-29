@@ -31,7 +31,7 @@ namespace KooliProjekt.Application.Features.Cars
                 .Select(list => new CarDto
                 {
                     Id = list.Id,
-                    ReservationNo = list.ReservationNo,
+                    IsReserved = list.IsReserved,
                     CarModelId = list.CarModelId,
                 })
                 .FirstOrDefaultAsync(cancellationToken);

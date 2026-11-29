@@ -12,5 +12,6 @@ namespace KooliProjekt.Application.Dto
         public string Description { get; set; }
         public decimal Total { get; set; }
         public int ReservationId { get; set; }
+        public ReservationDto Reservation { get; set; }
     }
 }

@@ -18,10 +18,14 @@ namespace KooliProjekt.Application.Data
         public int CarManufacturerId { get; set; }
 
         [Required]
+        public CarManufacturer CarManufacturer { get; set; }
+
+        [Required]
         [Column(TypeName = "decimal(18, 2)")]
         public decimal TimePrice { get; set; }
 
         [Column(TypeName = "decimal(18, 2)")]
         public decimal KmPrice { get; set; }
+        public ICollection<Car> Cars { get; set; } = new List<Car>();
     }
 }

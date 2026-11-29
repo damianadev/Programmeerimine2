@@ -33,10 +33,12 @@ namespace KooliProjekt.Application.Migrations
                     b.Property<int>("CarModelId")
                         .HasColumnType("int");
 
-                    b.Property<bool>("ReservationNo")
+                    b.Property<bool>("IsReserved")
                         .HasColumnType("bit");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CarModelId");
 
                     b.ToTable("Cars");
                 });
@@ -83,6 +85,8 @@ namespace KooliProjekt.Application.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CarManufacturerId");
+
                     b.ToTable("CarModels");
                 });
 
@@ -108,6 +112,8 @@ namespace KooliProjekt.Application.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("UserId");
+
                     b.ToTable("Invoices");
                 });
 
@@ -131,6 +137,8 @@ namespace KooliProjekt.Application.Migrations
                         .HasColumnType("decimal(18, 2)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ReservationId");
 
                     b.ToTable("InvoiceLines");
                 });
@@ -169,6 +177,10 @@ namespace KooliProjekt.Application.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CarId");
+
+                    b.HasIndex("UserId");
+
                     b.ToTable("Reservations");
                 });
 
@@ -204,6 +216,96 @@ namespace KooliProjekt.Application.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("KooliProjekt.Application.Data.Car", b =>
+                {
+                    b.HasOne("KooliProjekt.Application.Data.CarModel", "CarModel")
+                        .WithMany("Cars")
+                        .HasForeignKey("CarModelId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CarModel");
+                });
+
+            modelBuilder.Entity("KooliProjekt.Application.Data.CarModel", b =>
+                {
+                    b.HasOne("KooliProjekt.Application.Data.CarManufacturer", "CarManufacturer")
+                        .WithMany("CarModels")
+                        .HasForeignKey("CarManufacturerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CarManufacturer");
+                });
+
+            modelBuilder.Entity("KooliProjekt.Application.Data.Invoice", b =>
+                {
+                    b.HasOne("KooliProjekt.Application.Data.User", "User")
+                        .WithMany("Invoices")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("KooliProjekt.Application.Data.InvoiceLine", b =>
+                {
+                    b.HasOne("KooliProjekt.Application.Data.Reservation", "Reservation")
+                        .WithMany("InvoiceLines")
+                        .HasForeignKey("ReservationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Reservation");
+                });
+
+            modelBuilder.Entity("KooliProjekt.Application.Data.Reservation", b =>
+                {
+                    b.HasOne("KooliProjekt.Application.Data.Car", "Car")
+                        .WithMany("Reservations")
+                        .HasForeignKey("CarId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("KooliProjekt.Application.Data.User", "User")
+                        .WithMany("Reservations")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Car");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("KooliProjekt.Application.Data.Car", b =>
+                {
+                    b.Navigation("Reservations");
+                });
+
+            modelBuilder.Entity("KooliProjekt.Application.Data.CarManufacturer", b =>
+                {
+                    b.Navigation("CarModels");
+                });
+
+            modelBuilder.Entity("KooliProjekt.Application.Data.CarModel", b =>
+                {
+                    b.Navigation("Cars");
+                });
+
+            modelBuilder.Entity("KooliProjekt.Application.Data.Reservation", b =>
+                {
+                    b.Navigation("InvoiceLines");
+                });
+
+            modelBuilder.Entity("KooliProjekt.Application.Data.User", b =>
+                {
+                    b.Navigation("Invoices");
+
+                    b.Navigation("Reservations");
                 });
 #pragma warning restore 612, 618
         }

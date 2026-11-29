@@ -11,8 +11,8 @@ namespace KooliProjekt.Application.Dto
         public int Id { get; set; }
         public string Name { get; set; }
         public int CarManufacturerId { get; set; }
+        public CarManufacturerDto CarManufacturer { get; set; }
         public decimal TimePrice { get; set; }
-
         public decimal KmPrice { get; set; }
     }
 }

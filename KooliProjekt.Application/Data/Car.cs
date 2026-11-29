@@ -11,9 +11,12 @@ namespace KooliProjekt.Application.Data
         public int Id { get; set; }
 
         [Required]
-        public bool ReservationNo { get; set; }
+        public bool IsReserved { get; set; }
 
         public int CarModelId { get; set; }
         
+        [Required]
+        public CarModel CarModel { get; set; }
+        public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
     }
 }

@@ -39,5 +39,11 @@ namespace KooliProjekt.Application.Data
 
         public int UserId { get; set; }
 
+        [Required]
+        public Car Car { get; set; }
+        
+        [Required]
+        public User User { get; set; }
+        public ICollection<InvoiceLine> InvoiceLines { get; set; } = new List<InvoiceLine>();
     }
 }

@@ -26,6 +26,8 @@ namespace KooliProjekt.Application.Data
         [Required]
         [StringLength(255)]
         public string Password { get; set; }
+        public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
+        public ICollection<Invoice> Invoices { get; set; } = new List<Invoice>();
 
     }
 }

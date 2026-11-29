@@ -17,5 +17,7 @@ namespace KooliProjekt.Application.Dto
         public decimal KmPrice { get; set; }
         public int CarId { get; set; }
         public int UserId { get; set; }
+        public CarDto Car { get; set; }
+        public UserDto User { get; set; }
     }
 }
