@@ -1,10 +1,12 @@
-﻿using System;
+﻿using KooliProjekt.Application.Dto;
+using MediatR;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace KooliProjekt.Application.Features.Public
 {
-    internal class GetAvailableCarsQuery
+    public class GetAvailableCarsQuery : IRequest<List<CarDto>>
     {
     }
 }
