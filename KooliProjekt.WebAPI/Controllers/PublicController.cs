@@ -81,7 +81,7 @@ namespace KooliProjekt.WebAPI.Controllers
             return Ok(result);
         }
 
-        [HttpGet("ReservationInformation")]
+        [HttpGet("MyReservationInformation")]
         public async Task<IActionResult> ReservationInformation([FromQuery] GetReservationInformationQuery query)
         {
             if (query.Id <= 0)
@@ -101,6 +101,14 @@ namespace KooliProjekt.WebAPI.Controllers
 
         [HttpPost("CreateMyReservation")]
         public async Task<IActionResult> CreateMyReservation([FromBody] CreateMyReservationCommand command)
+        {
+            var result = await _mediator.Send(command);
+
+            return Result(result);
+        }
+
+        [HttpPost("CompleteMyReservation")]
+        public async Task<IActionResult> CompleteMyReservation([FromBody] CompleteMyReservationCommand command)
         {
             var result = await _mediator.Send(command);
 

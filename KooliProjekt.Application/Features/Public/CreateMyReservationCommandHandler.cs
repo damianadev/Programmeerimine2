@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using KooliProjekt.Application.Data;
@@ -31,9 +29,26 @@ namespace KooliProjekt.Application.Features.Public
         {
             var result = new OperationResult();
 
+            var userId = _userProvider.UserId();
+
+            if (userId == null)
+            {
+                return result.AddError("User not found");
+            }
+
             if (request.EndTime <= request.StartTime)
             {
                 return result.AddError("End time must be after start time");
+            }
+
+            var hasActiveReservation = await _context.Reservations
+                .AnyAsync(
+                    x => x.UserId == userId && x.EndKm == 0,
+                    cancellationToken);
+
+            if (hasActiveReservation)
+            {
+                return result.AddError("You already have an active reservation");
             }
 
             var car = await _context.Cars
@@ -55,7 +70,7 @@ namespace KooliProjekt.Application.Features.Public
             var reservation = new Reservation
             {
                 CarId = car.Id,
-                UserId = _userProvider.UserId() ?? 0,
+                UserId = userId.Value,
                 StartTime = request.StartTime,
                 EndTime = request.EndTime,
                 TimePrice = car.CarModel.TimePrice,
