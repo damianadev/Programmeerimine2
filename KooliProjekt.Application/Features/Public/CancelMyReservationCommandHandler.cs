@@ -11,23 +11,18 @@ using Microsoft.EntityFrameworkCore;
 
 namespace KooliProjekt.Application.Features.Public
 {
-    public class CancelMyReservationCommandHandler
-        : IRequestHandler<CancelMyReservationCommand, OperationResult>
+    public class CancelMyReservationCommandHandler : IRequestHandler<CancelMyReservationCommand, OperationResult>
     {
         private readonly ApplicationDbContext _context;
         private readonly IUserProvider _userProvider;
 
-        public CancelMyReservationCommandHandler(
-            ApplicationDbContext context,
-            IUserProvider userProvider)
+        public CancelMyReservationCommandHandler(ApplicationDbContext context, IUserProvider userProvider)
         {
             _context = context;
             _userProvider = userProvider;
         }
 
-        public async Task<OperationResult> Handle(
-            CancelMyReservationCommand request,
-            CancellationToken cancellationToken)
+        public async Task<OperationResult> Handle(CancelMyReservationCommand request, CancellationToken cancellationToken)
         {
             var result = new OperationResult();
 
@@ -43,6 +38,11 @@ namespace KooliProjekt.Application.Features.Public
                 return result.AddError("Reservation not found");
             }
 
+            if (reservation.IsCancelled)
+            {
+                return result.AddError("Reservation is already cancelled");
+            }
+
             var car = await _context.Cars
                 .FirstOrDefaultAsync(
                     x => x.Id == reservation.CarId,
@@ -53,7 +53,7 @@ namespace KooliProjekt.Application.Features.Public
                 car.IsReserved = false;
             }
 
-            _context.Reservations.Remove(reservation);
+            reservation.IsCancelled = true;
 
             await _context.SaveChangesAsync(cancellationToken);
 

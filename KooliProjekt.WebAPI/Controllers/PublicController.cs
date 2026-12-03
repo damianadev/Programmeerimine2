@@ -2,6 +2,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace KooliProjekt.WebAPI.Controllers
 {
@@ -95,6 +96,16 @@ namespace KooliProjekt.WebAPI.Controllers
             {
                 return NotFound();
             }
+
+            return Ok(result);
+        }
+
+        [HttpGet("MyReservationHistory")]
+        public async Task<IActionResult> GetMyReservationHistory()
+        {
+            var query = new GetMyReservationHistoryQuery();
+
+            var result = await _mediator.Send(query);
 
             return Ok(result);
         }

@@ -9,23 +9,18 @@ using Microsoft.EntityFrameworkCore;
 
 namespace KooliProjekt.Application.Features.Public
 {
-    public class CreateMyReservationCommandHandler
-        : IRequestHandler<CreateMyReservationCommand, OperationResult>
+    public class CreateMyReservationCommandHandler : IRequestHandler<CreateMyReservationCommand, OperationResult>
     {
         private readonly ApplicationDbContext _context;
         private readonly IUserProvider _userProvider;
 
-        public CreateMyReservationCommandHandler(
-            ApplicationDbContext context,
-            IUserProvider userProvider)
+        public CreateMyReservationCommandHandler(ApplicationDbContext context, IUserProvider userProvider)
         {
             _context = context;
             _userProvider = userProvider;
         }
 
-        public async Task<OperationResult> Handle(
-            CreateMyReservationCommand request,
-            CancellationToken cancellationToken)
+        public async Task<OperationResult> Handle(CreateMyReservationCommand request, CancellationToken cancellationToken)
         {
             var result = new OperationResult();
 
@@ -43,7 +38,9 @@ namespace KooliProjekt.Application.Features.Public
 
             var hasActiveReservation = await _context.Reservations
                 .AnyAsync(
-                    x => x.UserId == userId && x.EndKm == 0,
+                    x => x.UserId == userId &&
+                         x.EndKm == 0 &&
+                         !x.IsCancelled,
                     cancellationToken);
 
             if (hasActiveReservation)

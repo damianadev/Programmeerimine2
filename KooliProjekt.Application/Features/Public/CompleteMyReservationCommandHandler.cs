@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Threading;
+﻿using System.Threading;
 using System.Threading.Tasks;
 using KooliProjekt.Application.Data;
 using KooliProjekt.Application.Infrastructure;
@@ -17,17 +14,13 @@ namespace KooliProjekt.Application.Features.Public
         private readonly ApplicationDbContext _context;
         private readonly IUserProvider _userProvider;
 
-        public CompleteMyReservationCommandHandler(
-            ApplicationDbContext context,
-            IUserProvider userProvider)
+        public CompleteMyReservationCommandHandler(ApplicationDbContext context,IUserProvider userProvider)
         {
             _context = context;
             _userProvider = userProvider;
         }
 
-        public async Task<OperationResult> Handle(
-            CompleteMyReservationCommand request,
-            CancellationToken cancellationToken)
+        public async Task<OperationResult> Handle(CompleteMyReservationCommand request,CancellationToken cancellationToken)
         {
             var result = new OperationResult();
 
@@ -43,7 +36,8 @@ namespace KooliProjekt.Application.Features.Public
                 .FirstOrDefaultAsync(
                     x => x.Id == request.Id &&
                          x.UserId == userId &&
-                         x.EndKm == 0,
+                         x.EndKm == 0 &&
+                         !x.IsCancelled,
                     cancellationToken);
 
             if (reservation == null)

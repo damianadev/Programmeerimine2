@@ -12,23 +12,18 @@ using Microsoft.EntityFrameworkCore;
 
 namespace KooliProjekt.Application.Features.Public
 {
-    public class GetMyReservationsQueryHandler
-        : IRequestHandler<GetMyReservationsQuery, List<ReservationDto>>
+    public class GetMyReservationsQueryHandler : IRequestHandler<GetMyReservationsQuery, List<ReservationDto>>
     {
         private readonly ApplicationDbContext _context;
         private readonly IUserProvider _userProvider;
 
-        public GetMyReservationsQueryHandler(
-            ApplicationDbContext context,
-            IUserProvider userProvider)
+        public GetMyReservationsQueryHandler(ApplicationDbContext context, IUserProvider userProvider)
         {
             _context = context;
             _userProvider = userProvider;
         }
 
-        public async Task<List<ReservationDto>> Handle(
-            GetMyReservationsQuery request,
-            CancellationToken cancellationToken)
+        public async Task<List<ReservationDto>> Handle(GetMyReservationsQuery request, CancellationToken cancellationToken)
         {
             var userId = _userProvider.UserId();
 
@@ -43,6 +38,7 @@ namespace KooliProjekt.Application.Features.Public
                     EndKm = x.EndKm,
                     TimePrice = x.TimePrice,
                     KmPrice = x.KmPrice,
+                    IsCancelled = x.IsCancelled,
                     CarId = x.CarId,
                     UserId = x.UserId
                 })

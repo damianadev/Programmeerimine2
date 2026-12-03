@@ -12,15 +12,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace KooliProjekt.Application.Features.Public
 {
-    public class GetReservationInformationQueryHandler
-        : IRequestHandler<GetReservationInformationQuery, ReservationDto>
+    public class GetReservationInformationQueryHandler : IRequestHandler<GetReservationInformationQuery, ReservationDto>
     {
         private readonly ApplicationDbContext _context;
         private readonly IUserProvider _userProvider;
 
-        public GetReservationInformationQueryHandler(
-            ApplicationDbContext context,
-            IUserProvider userProvider)
+        public GetReservationInformationQueryHandler(ApplicationDbContext context, IUserProvider userProvider)
         {
             _context = context;
             _userProvider = userProvider;
@@ -43,6 +40,7 @@ namespace KooliProjekt.Application.Features.Public
                     EndKm = x.EndKm,
                     TimePrice = x.TimePrice,
                     KmPrice = x.KmPrice,
+                    IsCancelled = x.IsCancelled,
                     CarId = x.CarId,
                     UserId = x.UserId
                 })
