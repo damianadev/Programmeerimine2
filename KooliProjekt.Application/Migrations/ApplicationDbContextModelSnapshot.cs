@@ -160,6 +160,9 @@ namespace KooliProjekt.Application.Migrations
                     b.Property<DateTime>("EndTime")
                         .HasColumnType("datetime2");
 
+                    b.Property<bool>("IsCancelled")
+                        .HasColumnType("bit");
+
                     b.Property<decimal>("KmPrice")
                         .HasColumnType("decimal(18, 2)");
 

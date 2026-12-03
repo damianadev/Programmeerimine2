@@ -48,6 +48,7 @@ namespace KooliProjekt.Application.Features.Reservations
             list.EndKm = request.EndKm;
             list.TimePrice = request.TimePrice;
             list.KmPrice = request.KmPrice;
+            list.IsCancelled = request.IsCancelled;
             list.CarId = request.CarId;
             list.UserId = request.UserId;
 

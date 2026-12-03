@@ -16,6 +16,7 @@ namespace KooliProjekt.Application.Features.Reservations
         public decimal EndKm { get; set; }
         public decimal TimePrice { get; set; }
         public decimal KmPrice { get; set; }
+        public bool IsCancelled { get; set; }
         public int CarId { get; set; }
         public int UserId { get; set; }
     }

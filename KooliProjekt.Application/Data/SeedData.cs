@@ -631,6 +631,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 12620,
                     TimePrice = 5.50m,
                     KmPrice = 0.25m,
+                    IsCancelled = false,
                     CarId = 1,
                     UserId = 1
                 },
@@ -642,6 +643,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 28610,
                     TimePrice = 4.75m,
                     KmPrice = 0.30m,
+                    IsCancelled = true,
                     CarId = 2,
                     UserId = 2
                 },
@@ -653,6 +655,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 45680,
                     TimePrice = 7.25m,
                     KmPrice = 0.20m,
+                    IsCancelled = false,
                     CarId = 3,
                     UserId = 3
                 },
@@ -664,6 +667,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 18890,
                     TimePrice = 6.00m,
                     KmPrice = 0.28m,
+                    IsCancelled = true,
                     CarId = 4,
                     UserId = 4
                 },
@@ -675,6 +679,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 63850,
                     TimePrice = 8.50m,
                     KmPrice = 0.35m,
+                    IsCancelled = false,
                     CarId = 5,
                     UserId = 5
                 },
@@ -686,6 +691,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 31340,
                     TimePrice = 5.25m,
                     KmPrice = 0.22m,
+                    IsCancelled = true,
                     CarId = 6,
                     UserId = 6
                 },
@@ -697,6 +703,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 75220,
                     TimePrice = 9.00m,
                     KmPrice = 0.40m,
+                    IsCancelled = false,
                     CarId = 7,
                     UserId = 7
                 },
@@ -708,6 +715,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 21930,
                     TimePrice = 4.50m,
                     KmPrice = 0.25m,
+                    IsCancelled = true,
                     CarId = 8,
                     UserId = 8
                 },
@@ -719,6 +727,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 39980,
                     TimePrice = 6.75m,
                     KmPrice = 0.32m,
+                    IsCancelled = false,
                     CarId = 9,
                     UserId = 9
                 },
@@ -730,6 +739,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 86100,
                     TimePrice = 7.80m,
                     KmPrice = 0.27m,
+                    IsCancelled = true,
                     CarId = 10,
                     UserId = 10
                 },
@@ -741,6 +751,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 15510,
                     TimePrice = 5.00m,
                     KmPrice = 0.24m,
+                    IsCancelled = false,
                     CarId = 11,
                     UserId = 11
                 },
@@ -752,6 +763,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 53280,
                     TimePrice = 8.25m,
                     KmPrice = 0.36m,
+                    IsCancelled = false,
                     CarId = 12,
                     UserId = 12
                 },
@@ -763,6 +775,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 26620,
                     TimePrice = 5.80m,
                     KmPrice = 0.29m,
+                    IsCancelled = true,
                     CarId = 13,
                     UserId = 13
                 },
@@ -774,6 +787,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 92750,
                     TimePrice = 9.50m,
                     KmPrice = 0.38m,
+                    IsCancelled = false,
                     CarId = 14,
                     UserId = 14
                 },
@@ -785,6 +799,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 34310,
                     TimePrice = 4.90m,
                     KmPrice = 0.23m,
+                    IsCancelled = true,
                     CarId = 15,
                     UserId = 15
                 },
@@ -796,6 +811,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 68020,
                     TimePrice = 7.60m,
                     KmPrice = 0.31m,
+                    IsCancelled = false,
                     CarId = 16,
                     UserId = 16
                 },
@@ -807,6 +823,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 20050,
                     TimePrice = 5.40m,
                     KmPrice = 0.26m,
+                    IsCancelled = true,
                     CarId = 17,
                     UserId = 17
                 },
@@ -818,6 +835,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 104450,
                     TimePrice = 8.90m,
                     KmPrice = 0.34m,
+                    IsCancelled = false,
                     CarId = 18,
                     UserId = 18
                 },
@@ -829,6 +847,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 47360,
                     TimePrice = 6.20m,
                     KmPrice = 0.21m,
+                    IsCancelled = true,
                     CarId = 19,
                     UserId = 19
                 },
@@ -840,6 +859,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 59180,
                     TimePrice = 7.10m,
                     KmPrice = 0.33m,
+                    IsCancelled = false,
                     CarId = 20,
                     UserId = 20
                 },
@@ -851,6 +871,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 22720,
                     TimePrice = 4.80m,
                     KmPrice = 0.25m,
+                    IsCancelled = false,
                     CarId = 21,
                     UserId = 21
                 },
@@ -862,6 +883,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 80150,
                     TimePrice = 9.20m,
                     KmPrice = 0.37m,
+                    IsCancelled = true,
                     CarId = 22,
                     UserId = 22
                 },
@@ -873,6 +895,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 31780,
                     TimePrice = 5.60m,
                     KmPrice = 0.28m,
+                    IsCancelled = false,
                     CarId = 23,
                     UserId = 23
                 },
@@ -884,6 +907,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 119720,
                     TimePrice = 8.40m,
                     KmPrice = 0.30m,
+                    IsCancelled = true,
                     CarId = 24,
                     UserId = 24
                 },
@@ -895,6 +919,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 38410,
                     TimePrice = 5.15m,
                     KmPrice = 0.24m,
+                    IsCancelled = false,
                     CarId = 25,
                     UserId = 25
                 },
@@ -906,6 +931,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 65580,
                     TimePrice = 7.90m,
                     KmPrice = 0.35m,
+                    IsCancelled = true,
                     CarId = 26,
                     UserId = 26
                 },
@@ -917,6 +943,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 17610,
                     TimePrice = 4.65m,
                     KmPrice = 0.22m,
+                    IsCancelled = false,
                     CarId = 27,
                     UserId = 27
                 },
@@ -928,6 +955,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 94280,
                     TimePrice = 8.70m,
                     KmPrice = 0.39m,
+                    IsCancelled = true,
                     CarId = 28,
                     UserId = 28
                 },
@@ -939,6 +967,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 42940,
                     TimePrice = 6.10m,
                     KmPrice = 0.27m,
+                    IsCancelled = false,
                     CarId = 29,
                     UserId = 29
                 },
@@ -950,6 +979,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 109820,
                     TimePrice = 9.10m,
                     KmPrice = 0.32m,
+                    IsCancelled = true,
                     CarId = 30,
                     UserId = 30
                 },
@@ -961,6 +991,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 29370,
                     TimePrice = 5.35m,
                     KmPrice = 0.26m,
+                    IsCancelled = false,
                     CarId = 31,
                     UserId = 31
                 },
@@ -972,6 +1003,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 72550,
                     TimePrice = 8.60m,
                     KmPrice = 0.36m,
+                    IsCancelled = true,
                     CarId = 32,
                     UserId = 32
                 },
@@ -983,6 +1015,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 24060,
                     TimePrice = 4.95m,
                     KmPrice = 0.23m,
+                    IsCancelled = false,
                     CarId = 33,
                     UserId = 33
                 },
@@ -994,6 +1027,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 87280,
                     TimePrice = 9.40m,
                     KmPrice = 0.34m,
+                    IsCancelled = true,
                     CarId = 34,
                     UserId = 34
                 },
@@ -1005,6 +1039,7 @@ namespace KooliProjekt.Application.Data
                     EndKm = 12580,
                     TimePrice = 5.75m,
                     KmPrice = 0.25m,
+                    IsCancelled = false,
                     CarId = 35,
                     UserId = 35
                 }

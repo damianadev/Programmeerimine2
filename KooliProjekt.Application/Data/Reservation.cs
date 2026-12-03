@@ -35,6 +35,9 @@ namespace KooliProjekt.Application.Data
         [Column(TypeName = "decimal(18, 2)")]
         public decimal KmPrice { get; set; }
 
+        [Required]
+        public bool IsCancelled { get; set; }
+
         public int CarId { get; set; }
 
         public int UserId { get; set; }
