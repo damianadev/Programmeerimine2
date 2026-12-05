@@ -10,37 +10,35 @@ using KooliProjekt.Application.Infrastructure.Results;
 using KooliProjekt.Application.Features.Users;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using KooliProjekt.Application.Data.Repositories;
+using KooliProjekt.Application.Infrastructure;
 
 namespace KooliProjekt.Application.Features.Users
 {
     public class GetUserQueryHandler : IRequestHandler<GetUserQuery, OperationResult<UserDto>>
     {
-        private readonly ApplicationDbContext _dbContext;
+        private readonly IUserRepository _userRepository;
+        private readonly IUserProvider _userProvider;
 
-        public GetUserQueryHandler(ApplicationDbContext dbContext)
+        public GetUserQueryHandler(IUserRepository userRepository, IUserProvider userProvider)
         {
-            _dbContext = dbContext;
+            _userRepository = userRepository;
+            _userProvider = userProvider; 
         }
 
         public async Task<OperationResult<UserDto>> Handle(GetUserQuery request, CancellationToken cancellationToken)
         {
             var response = new OperationResult<UserDto>();
-            response.Value = await _dbContext.Users
-                .AsNoTracking()
-                //.Include(list => list.UserName)
-                //.Include(list => list.Email)
-                //.Include(list => list.IsAdmin)
-                //.Include(list => list.Password)
-                .Where(list => list.Id == request.Id)
-                .Select(list => new UserDto
-                {
-                    Id = list.Id,
-                    UserName = list.UserName,
-                    Email = list.Email,
-                    IsAdmin = list.IsAdmin,
-                    Password = list.Password,
-                })
-                .FirstOrDefaultAsync(cancellationToken);
+            var value = await _userRepository.GetByIdAsync(request.Id);
+
+            response.Value = new UserDto
+            {
+                Id = value.Id,
+                UserName = value.UserName,
+                Email = value.Email,
+                IsAdmin = value.IsAdmin,
+                Password = value.Password,
+            };
 
             return response;
         }

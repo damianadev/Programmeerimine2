@@ -4,6 +4,7 @@ using FluentValidation;
 using KooliProjekt.Application.Authentication.Jwt;
 using KooliProjekt.Application.Behaviors;
 using KooliProjekt.Application.Data;
+using KooliProjekt.Application.Data.Repositories;
 using KooliProjekt.Application.Infrastructure;
 using KooliProjekt.Application.Infrastructure.Files;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -69,6 +70,8 @@ namespace KooliProjekt.WebAPI
             builder.Services.AddSingleton<JwtTokenBuilder>();
             builder.Services.AddScoped<IUserProvider, WebUserProvider>();
             builder.Services.AddAuthorization();
+
+            builder.Services.AddScoped<IUserRepository, UserRepository>();
 
             var fileRoot = builder.Configuration["FileRoot"];
             var fileClient = new LocalFileClient(fileRoot);
