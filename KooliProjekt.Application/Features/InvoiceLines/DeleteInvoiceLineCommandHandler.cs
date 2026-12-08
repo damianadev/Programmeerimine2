@@ -1,31 +1,35 @@
-﻿using System;
+﻿using KooliProjekt.Application.Data;
+using KooliProjekt.Application.Data.Repositories;
+using KooliProjekt.Application.Features.Invoices;
+using KooliProjekt.Application.Infrastructure;
+using KooliProjekt.Application.Infrastructure.Results;
+using MediatR;
+using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using KooliProjekt.Application.Data;
-using KooliProjekt.Application.Features.Invoices;
-using KooliProjekt.Application.Infrastructure.Results;
-using MediatR;
-using Microsoft.EntityFrameworkCore;
 
 namespace KooliProjekt.Application.Features.InvoiceLines
 {
     public class DeleteInvoiceLineCommandHandler : IRequestHandler<DeleteInvoiceLineCommand, OperationResult>
     {
-        private readonly ApplicationDbContext _dbContext;
+        private readonly IInvoiceLineRepository _invoiceLineRepository;
+        private readonly IUserProvider _userProvider;
 
-        public DeleteInvoiceLineCommandHandler(ApplicationDbContext dbContext)
+        public DeleteInvoiceLineCommandHandler(IInvoiceLineRepository invoiceLineRepository, IUserProvider userProvider)
         {
-            _dbContext = dbContext;
+            _invoiceLineRepository = invoiceLineRepository;
+            _userProvider = userProvider;
         }
 
         public async Task<OperationResult> Handle(DeleteInvoiceLineCommand request, CancellationToken cancellationToken)
         {
-            await _dbContext.InvoiceLines
-                .Where(list => list.Id == request.Id)
-                .ExecuteDeleteAsync();
+            var userId = _userProvider.UserId();
+
+            await _invoiceLineRepository.DeleteAsync(request.Id);
 
             return new OperationResult();
         }

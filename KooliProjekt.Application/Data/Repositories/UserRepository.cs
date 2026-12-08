@@ -12,10 +12,5 @@ namespace KooliProjekt.Application.Data.Repositories
         public UserRepository(ApplicationDbContext context) : base(context)
         {
         }
-
-        public override async Task<User> GetByIdAsync(int id)
-        {
-            return await DbContext.FindAsync<User>(id);
-        }
     }
 }

@@ -4,7 +4,10 @@ using System.Text;
 
 namespace KooliProjekt.Application.Data.Repositories
 {
-    internal class InvoiceLineRepository
+    public class InvoiceLineRepository : BaseRepository<InvoiceLine>, IInvoiceLineRepository
     {
+        public InvoiceLineRepository(ApplicationDbContext context) : base(context)
+        {
+        }
     }
 }

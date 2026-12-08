@@ -28,6 +28,8 @@ namespace KooliProjekt.Application.Features.Users
 
         public async Task<OperationResult<UserDto>> Handle(GetUserQuery request, CancellationToken cancellationToken)
         {
+            var userId = _userProvider.UserId();
+
             var response = new OperationResult<UserDto>();
             var value = await _userRepository.GetByIdAsync(request.Id);
 

@@ -4,7 +4,10 @@ using System.Text;
 
 namespace KooliProjekt.Application.Data.Repositories
 {
-    internal class CarRepository
+    public class CarRepository : BaseRepository<Car>, ICarRepository
     {
+        public CarRepository(ApplicationDbContext context) : base(context)
+        {
+        }
     }
 }

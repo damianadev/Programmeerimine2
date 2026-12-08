@@ -1,4 +1,6 @@
 ﻿using KooliProjekt.Application.Data;
+using KooliProjekt.Application.Data.Repositories;
+using KooliProjekt.Application.Infrastructure;
 using KooliProjekt.Application.Infrastructure.Results;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -12,41 +14,32 @@ namespace KooliProjekt.Application.Features.Cars
 {
     public class SaveCarCommandHandler : IRequestHandler<SaveCarCommand, OperationResult>
     {
-        private readonly ApplicationDbContext _dbContext;
+        private readonly ICarRepository _carRepository;
+        private readonly IUserProvider _userProvider;
 
-        public SaveCarCommandHandler(ApplicationDbContext dbContext)
+        public SaveCarCommandHandler(ICarRepository carRepository, IUserProvider userProvider)
         {
-            _dbContext = dbContext;
+            _carRepository = carRepository;
+            _userProvider = userProvider;
         }
 
         public async Task<OperationResult> Handle(SaveCarCommand request, CancellationToken cancellationToken)
         {
-            var result = new OperationResult();
+            var userId = _userProvider.UserId();
 
-            var userExists = await _dbContext.Cars
-                .AnyAsync(user => user.Id == request.Id);
-            if (!userExists)
+            var result = new OperationResult();
+            var value = await _carRepository.GetByIdAsync(request.Id);
+
+            if (value == null)
             {
                 return result.AddPropertyError("Id", "Cannot find car with ID " + request.Id);
             }
 
-            var list = new Car();
+            value.Id = request.Id;
+            value.IsReserved = request.IsReserved;
+            value.CarModelId = request.CarModelId;
 
-            if (request.Id == 0)
-            {
-                _dbContext.Add(list);
-            }
-            else
-            {
-                list = await _dbContext.FindAsync<Car>(request.Id);
-            }
-
-            list.Id = request.Id;
-            list.IsReserved = request.IsReserved;
-            list.CarModelId = request.CarModelId;
-
-
-            await _dbContext.SaveChangesAsync();
+            await _carRepository.UpdateAsync(value);
 
             return result;
         }

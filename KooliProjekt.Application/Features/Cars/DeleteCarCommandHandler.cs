@@ -1,4 +1,6 @@
 ﻿using KooliProjekt.Application.Data;
+using KooliProjekt.Application.Data.Repositories;
+using KooliProjekt.Application.Infrastructure;
 using KooliProjekt.Application.Infrastructure.Results;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -13,18 +15,20 @@ namespace KooliProjekt.Application.Features.Cars
 {
     public class DeleteCarCommandHandler : IRequestHandler<DeleteCarCommand, OperationResult>
     {
-        private readonly ApplicationDbContext _dbContext;
+        private readonly ICarRepository _carRepository;
+        private readonly IUserProvider _userProvider;
 
-        public DeleteCarCommandHandler(ApplicationDbContext dbContext)
+        public DeleteCarCommandHandler(ICarRepository carRepository, IUserProvider userProvider)
         {
-            _dbContext = dbContext;
+            _carRepository = carRepository;
+            _userProvider = userProvider;
         }
 
         public async Task<OperationResult> Handle(DeleteCarCommand request, CancellationToken cancellationToken)
         {
-            await _dbContext.Cars
-                .Where(list => list.Id == request.Id)
-                .ExecuteDeleteAsync();
+            var userId = _userProvider.UserId();
+
+            await _carRepository.DeleteAsync(request.Id);
 
             return new OperationResult();
         }

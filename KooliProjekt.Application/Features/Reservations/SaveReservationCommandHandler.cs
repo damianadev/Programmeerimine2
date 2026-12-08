@@ -1,58 +1,53 @@
-﻿using System;
+﻿using KooliProjekt.Application.Data;
+using KooliProjekt.Application.Data.Repositories;
+using KooliProjekt.Application.Infrastructure;
+using KooliProjekt.Application.Infrastructure.Results;
+using MediatR;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using KooliProjekt.Application.Data;
-using KooliProjekt.Application.Infrastructure.Results;
-using MediatR;
-using Microsoft.EntityFrameworkCore;
 
 namespace KooliProjekt.Application.Features.Reservations
 {
     public class SaveReservationCommandHandler : IRequestHandler<SaveReservationCommand, OperationResult>
     {
-        private readonly ApplicationDbContext _dbContext;
+        private readonly IReservationRepository _reservationRepository;
+        private readonly IUserProvider _userProvider;
 
-        public SaveReservationCommandHandler(ApplicationDbContext dbContext)
+        public SaveReservationCommandHandler(IReservationRepository reservationRepository, IUserProvider userProvider)
         {
-            _dbContext = dbContext;
+            _reservationRepository = reservationRepository;
+            _userProvider = userProvider;
         }
 
         public async Task<OperationResult> Handle(SaveReservationCommand request, CancellationToken cancellationToken)
         {
+            var userId = _userProvider.UserId();
+
             var result = new OperationResult();
+            var value = await _reservationRepository.GetByIdAsync(request.Id);
 
-            var userExists = await _dbContext.Reservations
-                .AnyAsync(user => user.Id == request.Id);
-            if (!userExists)
+            if (value == null)
             {
-                return result.AddPropertyError("Id", "Cannot find resrvation with ID " + request.Id);
+                return result.AddPropertyError("Id", "Cannot find reservation with ID " + request.Id);
             }
 
-            var list = new Reservation();
+            value.Id = request.Id;
+            value.StartTime = request.StartTime;
+            value.EndTime = request.EndTime;
+            value.StartKm = request.StartKm;
+            value.EndKm = request.EndKm;
+            value.TimePrice = request.TimePrice;
+            value.KmPrice = request.KmPrice;
+            value.IsCancelled = request.IsCancelled;
+            value.CarId = request.CarId;
+            value.UserId = request.UserId;
 
-            if (request.Id == 0)
-            {
-                _dbContext.Add(list);
-            }
-            else
-            {
-                list = await _dbContext.FindAsync<Reservation>(request.Id);
-            }
-
-            list.Id = request.Id;
-            list.StartTime = request.StartTime;
-            list.EndTime = request.EndTime;
-            list.StartKm = request.StartKm;
-            list.EndKm = request.EndKm;
-            list.TimePrice = request.TimePrice;
-            list.KmPrice = request.KmPrice;
-            list.IsCancelled = request.IsCancelled;
-            list.CarId = request.CarId;
-            list.UserId = request.UserId;
-
-            await _dbContext.SaveChangesAsync();
+            await _reservationRepository.UpdateAsync(value);
 
             return result;
         }

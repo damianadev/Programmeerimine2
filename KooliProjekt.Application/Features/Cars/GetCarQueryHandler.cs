@@ -1,40 +1,44 @@
-﻿using System;
-using System.Linq;
-using System.ClientModel.Primitives;
-using System.Collections.Generic;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
-using KooliProjekt.Application.Data;
+﻿using KooliProjekt.Application.Data;
+using KooliProjekt.Application.Data.Repositories;
 using KooliProjekt.Application.Dto;
+using KooliProjekt.Application.Infrastructure;
 using KooliProjekt.Application.Infrastructure.Results;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using System;
+using System.ClientModel.Primitives;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace KooliProjekt.Application.Features.Cars
 {
     public class GetCarQueryHandler : IRequestHandler<GetCarQuery, OperationResult<CarDto>>
     {
-        private readonly ApplicationDbContext _dbContext;
+        private readonly ICarRepository _carRepository;
+        private readonly IUserProvider _userProvider;
 
-        public GetCarQueryHandler(ApplicationDbContext dbContext)
+        public GetCarQueryHandler(ICarRepository carRepository, IUserProvider userProvider)
         {
-            _dbContext = dbContext;
+            _carRepository = carRepository;
+            _userProvider = userProvider;
         }
 
         public async Task<OperationResult<CarDto>> Handle(GetCarQuery request, CancellationToken cancellationToken)
         {
+            var userId = _userProvider.UserId();
+
             var response = new OperationResult<CarDto>();
-            response.Value = await _dbContext.Cars
-                .AsNoTracking()
-                .Where(list => list.Id == request.Id)
-                .Select(list => new CarDto
-                {
-                    Id = list.Id,
-                    IsReserved = list.IsReserved,
-                    CarModelId = list.CarModelId,
-                })
-                .FirstOrDefaultAsync(cancellationToken);
+            var value = await _carRepository.GetByIdAsync(request.Id);
+
+            response.Value = new CarDto
+            {
+                Id = value.Id,
+                IsReserved = value.IsReserved,
+                CarModelId = value.CarModelId
+            };
 
             return response;
         }

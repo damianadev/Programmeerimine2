@@ -4,7 +4,10 @@ using System.Text;
 
 namespace KooliProjekt.Application.Data.Repositories
 {
-    internal class ReservationRepository
+    public class ReservationRepository : BaseRepository<Reservation>, IReservationRepository
     {
+        public ReservationRepository(ApplicationDbContext context) : base(context)
+        {
+        }
     }
 }

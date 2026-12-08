@@ -8,13 +8,33 @@ namespace KooliProjekt.Application.Data.Repositories
     {
         private readonly ApplicationDbContext _dbContext;
 
-        //public UnitOfWork(ApplicationDbContext dbContext,ITodoListRepository todoListRepository)
-        //{
-        //    _dbContext = dbContext;
-        //    TodoListRepository = todoListRepository;
-        //}
+        public UnitOfWork(ApplicationDbContext dbContext,
+                IUserRepository userRepository,
+                ICarRepository carRepository,
+                ICarModelRepository carModelRepository,
+                ICarManufacturerRepository carManufacturerRepository,
+                IReservationRepository reservationRepository,
+                IInvoiceRepository invoiceRepository,
+                IInvoiceLineRepository invoiceLineRepository)
+        {
+            _dbContext = dbContext;
 
-        //public ITodoListRepository TodoListRepository { get; }
+            UserRepository = userRepository;
+            CarRepository = carRepository;
+            CarModelRepository = carModelRepository;
+            CarManufacturerRepository = carManufacturerRepository;
+            ReservationRepository = reservationRepository;
+            InvoiceRepository = invoiceRepository;
+            InvoiceLineRepository = invoiceLineRepository;
+        }
+
+        public IUserRepository UserRepository { get; }
+        public ICarRepository CarRepository { get; }
+        public ICarModelRepository CarModelRepository { get; }
+        public ICarManufacturerRepository CarManufacturerRepository { get; }
+        public IReservationRepository ReservationRepository { get; }
+        public IInvoiceRepository InvoiceRepository { get; }
+        public IInvoiceLineRepository InvoiceLineRepository { get; }
 
         public void BeginTransaction()
         {

@@ -72,6 +72,14 @@ namespace KooliProjekt.WebAPI
             builder.Services.AddAuthorization();
 
             builder.Services.AddScoped<IUserRepository, UserRepository>();
+            builder.Services.AddScoped<ICarRepository, CarRepository>();
+            builder.Services.AddScoped<ICarModelRepository, CarModelRepository>();
+            builder.Services.AddScoped<ICarManufacturerRepository, CarManufacturerRepository>();
+            builder.Services.AddScoped<IInvoiceRepository, InvoiceRepository>();
+            builder.Services.AddScoped<IInvoiceLineRepository, InvoiceLineRepository>();
+            builder.Services.AddScoped<IReservationRepository, ReservationRepository>();
+
+            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             var fileRoot = builder.Configuration["FileRoot"];
             var fileClient = new LocalFileClient(fileRoot);

@@ -1,30 +1,34 @@
-﻿using System;
+﻿using KooliProjekt.Application.Data;
+using KooliProjekt.Application.Data.Repositories;
+using KooliProjekt.Application.Infrastructure;
+using KooliProjekt.Application.Infrastructure.Results;
+using MediatR;
+using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using KooliProjekt.Application.Data;
-using KooliProjekt.Application.Infrastructure.Results;
-using MediatR;
-using Microsoft.EntityFrameworkCore;
 
 namespace KooliProjekt.Application.Features.Invoices
 {
     public class DeleteInvoiceCommandHandler : IRequestHandler<DeleteInvoiceCommand, OperationResult>
     {
-        private readonly ApplicationDbContext _dbContext;
+        private readonly IInvoiceRepository _invoiceRepository;
+        private readonly IUserProvider _userProvider;
 
-        public DeleteInvoiceCommandHandler(ApplicationDbContext dbContext)
+        public DeleteInvoiceCommandHandler(IInvoiceRepository invoiceRepository, IUserProvider userProvider)
         {
-            _dbContext = dbContext;
+            _invoiceRepository = invoiceRepository;
+            _userProvider = userProvider;
         }
 
         public async Task<OperationResult> Handle(DeleteInvoiceCommand request, CancellationToken cancellationToken)
         {
-            await _dbContext.Invoices
-                .Where(list => list.Id == request.Id)
-                .ExecuteDeleteAsync();
+            var userId = _userProvider.UserId();
+
+            await _invoiceRepository.DeleteAsync(request.Id);
 
             return new OperationResult();
         }
