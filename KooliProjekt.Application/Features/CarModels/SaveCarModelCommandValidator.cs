@@ -12,7 +12,7 @@ namespace KooliProjekt.Application.Features.CarModels
         public SaveCarModelCommandValidator(ApplicationDbContext dbContext)
         {
             RuleFor(x => x.Id)
-                .GreaterThanOrEqualTo(1).WithMessage("Id must be greater than or equal to 1.");
+                .GreaterThanOrEqualTo(0).WithMessage("Id must be greater than or equal to 0.");
 
             RuleFor(x => x.Name)
                 .NotEmpty()

@@ -3,11 +3,6 @@ using KooliProjekt.Application.Data.Repositories;
 using KooliProjekt.Application.Infrastructure;
 using KooliProjekt.Application.Infrastructure.Results;
 using MediatR;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -31,7 +26,11 @@ namespace KooliProjekt.Application.Features.Reservations
             var result = new OperationResult();
             var value = await _reservationRepository.GetByIdAsync(request.Id);
 
-            if (value == null)
+            if (request.Id == 0)
+            {
+                value = new Reservation();
+            }
+            else if (value == null)
             {
                 return result.AddPropertyError("Id", "Cannot find reservation with ID " + request.Id);
             }
@@ -47,7 +46,14 @@ namespace KooliProjekt.Application.Features.Reservations
             value.CarId = request.CarId;
             value.UserId = request.UserId;
 
-            await _reservationRepository.UpdateAsync(value);
+            if (request.Id == 0)
+            {
+                await _reservationRepository.AddAsync(value);
+            }
+            else
+            {
+                await _reservationRepository.UpdateAsync(value);
+            }
 
             return result;
         }

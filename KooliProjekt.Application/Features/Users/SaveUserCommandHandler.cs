@@ -1,14 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Threading;
+﻿using System.Threading;
 using System.Threading.Tasks;
 using KooliProjekt.Application.Data;
 using KooliProjekt.Application.Data.Repositories;
 using KooliProjekt.Application.Infrastructure;
 using KooliProjekt.Application.Infrastructure.Results;
 using MediatR;
-using Microsoft.EntityFrameworkCore;
 
 namespace KooliProjekt.Application.Features.Users
 {
@@ -30,7 +26,11 @@ namespace KooliProjekt.Application.Features.Users
             var result = new OperationResult();
             var value = await _userRepository.GetByIdAsync(request.Id);
 
-            if (value == null)
+            if (request.Id == 0)
+            {
+                value = new User();
+            }
+            else if (value == null)
             {
                 return result.AddPropertyError("Id", "Cannot find user with ID " + request.Id);
             }
@@ -41,7 +41,14 @@ namespace KooliProjekt.Application.Features.Users
             value.IsAdmin = request.IsAdmin;
             value.Password = request.Password;
 
-            await _userRepository.UpdateAsync(value);
+            if (request.Id == 0)
+            {
+                await _userRepository.AddAsync(value);
+            }
+            else
+            {
+                await _userRepository.UpdateAsync(value);
+            }
 
             return result;
         }

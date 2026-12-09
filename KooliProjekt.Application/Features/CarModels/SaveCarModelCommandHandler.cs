@@ -3,10 +3,6 @@ using KooliProjekt.Application.Data.Repositories;
 using KooliProjekt.Application.Infrastructure;
 using KooliProjekt.Application.Infrastructure.Results;
 using MediatR;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -30,7 +26,11 @@ namespace KooliProjekt.Application.Features.CarModels
             var result = new OperationResult();
             var value = await _carModelRepository.GetByIdAsync(request.Id);
 
-            if (value == null)
+            if (request.Id == 0)
+            {
+                value = new CarModel();
+            }
+            else if (value == null)
             {
                 return result.AddPropertyError("Id", "Cannot find car model with ID " + request.Id);
             }
@@ -41,7 +41,14 @@ namespace KooliProjekt.Application.Features.CarModels
             value.TimePrice = request.TimePrice;
             value.KmPrice = request.KmPrice;
 
-            await _carModelRepository.UpdateAsync(value);
+            if (request.Id == 0)
+            {
+                await _carModelRepository.AddAsync(value);
+            }
+            else
+            {
+                await _carModelRepository.UpdateAsync(value);
+            }
 
             return result;
         }

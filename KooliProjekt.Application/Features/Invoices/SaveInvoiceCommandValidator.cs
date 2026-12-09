@@ -12,7 +12,7 @@ namespace KooliProjekt.Application.Features.Invoices
         public SaveInvoiceCommandValidator(ApplicationDbContext dbContext)
         {
             RuleFor(x => x.Id)
-                .GreaterThanOrEqualTo(1).WithMessage("Id must be greater than or equal to 1.");
+                .GreaterThanOrEqualTo(0).WithMessage("Id must be greater than or equal to 0.");
 
             RuleFor(x => x.InvoiceDate)
                 .NotEqual(default(DateTime));

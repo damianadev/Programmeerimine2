@@ -3,10 +3,6 @@ using KooliProjekt.Application.Data.Repositories;
 using KooliProjekt.Application.Infrastructure;
 using KooliProjekt.Application.Infrastructure.Results;
 using MediatR;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -30,7 +26,11 @@ namespace KooliProjekt.Application.Features.Invoices
             var result = new OperationResult();
             var value = await _invoiceRepository.GetByIdAsync(request.Id);
 
-            if (value == null)
+            if (request.Id == 0)
+            {
+                value = new Invoice();
+            }
+            else if (value == null)
             {
                 return result.AddPropertyError("Id", "Cannot find invoice with ID " + request.Id);
             }
@@ -41,7 +41,14 @@ namespace KooliProjekt.Application.Features.Invoices
             value.Paid = request.Paid;
             value.UserId = request.UserId;
 
-            await _invoiceRepository.UpdateAsync(value);
+            if (request.Id == 0)
+            {
+                await _invoiceRepository.AddAsync(value);
+            }
+            else
+            {
+                await _invoiceRepository.UpdateAsync(value);
+            }
 
             return result;
         }

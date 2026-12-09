@@ -3,10 +3,6 @@ using KooliProjekt.Application.Data.Repositories;
 using KooliProjekt.Application.Infrastructure;
 using KooliProjekt.Application.Infrastructure.Results;
 using MediatR;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -30,7 +26,11 @@ namespace KooliProjekt.Application.Features.CarManufacturers
             var result = new OperationResult();
             var value = await _carManufacturerRepository.GetByIdAsync(request.Id);
 
-            if (value == null)
+            if (request.Id == 0)
+            {
+                value = new CarManufacturer();
+            }
+            else if (value == null)
             {
                 return result.AddPropertyError("Id", "Cannot find car manufacturer with ID " + request.Id);
             }
@@ -38,7 +38,14 @@ namespace KooliProjekt.Application.Features.CarManufacturers
             value.Id = request.Id;
             value.Name = request.Name;
 
-            await _carManufacturerRepository.UpdateAsync(value);
+            if (request.Id == 0)
+            {
+                await _carManufacturerRepository.AddAsync(value);
+            }
+            else
+            {
+                await _carManufacturerRepository.UpdateAsync(value);
+            }
 
             return result;
         }
