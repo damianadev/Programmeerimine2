@@ -14,5 +14,15 @@ namespace KooliProjekt.Application.Features.CarModels
     {
         public int Page { get; set; }
         public int PageSize { get; set; }
+
+        public int? Id { get; set; }
+        public string Name { get; set; }
+        public int? CarManufacturerId { get; set; }
+
+        public decimal? TimePriceFrom { get; set; }
+        public decimal? TimePriceTo { get; set; }
+
+        public decimal? KmPriceFrom { get; set; }
+        public decimal? KmPriceTo { get; set; }
     }
 }

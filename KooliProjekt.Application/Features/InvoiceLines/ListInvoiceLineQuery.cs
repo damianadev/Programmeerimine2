@@ -14,5 +14,12 @@ namespace KooliProjekt.Application.Features.InvoiceLines
     {
         public int Page { get; set; }
         public int PageSize { get; set; }
+
+        public int? Id { get; set; }
+        public string Description { get; set; }
+        public int? ReservationId { get; set; }
+
+        public decimal? TotalFrom { get; set; }
+        public decimal? TotalTo { get; set; }
     }
 }

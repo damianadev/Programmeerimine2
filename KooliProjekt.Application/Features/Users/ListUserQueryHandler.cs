@@ -1,11 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using KooliProjekt.Application.Data;
-using KooliProjekt.Application.Features.Users;
 using KooliProjekt.Application.Dto;
 using KooliProjekt.Application.Infrastructure.Paging;
 using KooliProjekt.Application.Infrastructure.Results;
@@ -26,16 +23,47 @@ namespace KooliProjekt.Application.Features.Users
         public async Task<OperationResult<PagedResult<UserDto>>> Handle(ListUserQuery request, CancellationToken cancellationToken)
         {
             var result = new OperationResult<PagedResult<UserDto>>();
-            result.Value = await _dbContext.Users
+            result.Value = PagedResult<UserDto>.Empty(request.PageSize);
+
+            if (request.Id <= 0)
+            {
+                return result;
+            }
+
+            var query = _dbContext.Users.AsQueryable();
+
+            if (request.Id.HasValue)
+            {
+                query = query.Where(user => user.Id == request.Id.Value);
+            }
+
+            if (!string.IsNullOrWhiteSpace(request.UserName))
+            {
+                var cleanedUserName = request.UserName.Trim();
+                query = query.Where(user => user.UserName.Contains(cleanedUserName));
+            }
+
+            if (!string.IsNullOrWhiteSpace(request.Email))
+            {
+                var cleanedEmail = request.Email.Trim();
+                query = query.Where(user => user.Email.Contains(cleanedEmail));
+            }
+
+            if (request.IsAdmin.HasValue)
+            {
+                query = query.Where(user => user.IsAdmin == request.IsAdmin.Value);
+            }
+
+            result.Value = await query
+                .OrderByDescending(user => user.Id)
                 .AsNoTracking()
-                .OrderByDescending(list => list.Id)
-                .Select(list => new UserDto
+                .Select(user => new UserDto
                 {
-                    Id = list.Id,
-                    UserName = list.UserName,
-                    Email = list.Email,
-                    IsAdmin = list.IsAdmin,
-                    Password = list.Password,
+                    Id = user.Id,
+                    UserName = user.UserName,
+                    Email = user.Email,
+                    IsAdmin = user.IsAdmin,
+                    Password = user.Password
                 })
                 .GetPagedAsync(request.Page, request.PageSize);
 

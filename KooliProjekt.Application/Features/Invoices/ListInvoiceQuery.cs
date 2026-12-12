@@ -14,5 +14,15 @@ namespace KooliProjekt.Application.Features.Invoices
     {
         public int Page { get; set; }
         public int PageSize { get; set; }
+
+        public int? Id { get; set; }
+        public int? UserId { get; set; }
+        public bool? Paid { get; set; }
+
+        public DateTime? InvoiceDateFrom { get; set; }
+        public DateTime? InvoiceDateTo { get; set; }
+
+        public DateTime? DueTimeFrom { get; set; }
+        public DateTime? DueTimeTo { get; set; }
     }
 }

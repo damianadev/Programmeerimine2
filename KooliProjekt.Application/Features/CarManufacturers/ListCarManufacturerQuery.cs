@@ -14,5 +14,8 @@ namespace KooliProjekt.Application.Features.CarManufacturers
     {
         public int Page { get; set; }
         public int PageSize { get; set; }
+
+        public int? Id { get; set; }
+        public string Name { get; set; }
     }
 }

@@ -14,5 +14,9 @@ namespace KooliProjekt.Application.Features.Cars
     {
         public int Page { get; set; }
         public int PageSize { get; set; }
+
+        public int? Id { get; set; }
+        public bool? IsReserved { get; set; }
+        public int? CarModelId { get; set; }
     }
 }
