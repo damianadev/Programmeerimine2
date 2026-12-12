@@ -22,10 +22,8 @@ namespace KooliProjekt.WebAPI.Controllers
         }
 
         [HttpGet("AvailableCars")]
-        public async Task<IActionResult> AvailableCars()
+        public async Task<IActionResult> AvailableCars([FromQuery] GetAvailableCarsQuery query)
         {
-            var query = new GetAvailableCarsQuery();
-
             var result = await _mediator.Send(query);
 
             return Ok(result);
@@ -73,10 +71,8 @@ namespace KooliProjekt.WebAPI.Controllers
         }
 
         [HttpGet("MyReservations")]
-        public async Task<IActionResult> MyReservations()
+        public async Task<IActionResult> MyReservations([FromQuery] GetMyReservationsQuery query)
         {
-            var query = new GetMyReservationsQuery();
-
             var result = await _mediator.Send(query);
 
             return Ok(result);
@@ -101,10 +97,8 @@ namespace KooliProjekt.WebAPI.Controllers
         }
 
         [HttpGet("MyReservationHistory")]
-        public async Task<IActionResult> GetMyReservationHistory()
+        public async Task<IActionResult> GetMyReservationHistory([FromQuery] GetMyReservationHistoryQuery query)
         {
-            var query = new GetMyReservationHistoryQuery();
-
             var result = await _mediator.Send(query);
 
             return Ok(result);
@@ -135,9 +129,8 @@ namespace KooliProjekt.WebAPI.Controllers
         }
 
         [HttpGet("MyInvoices")]
-        public async Task<IActionResult> MyInvoices()
+        public async Task<IActionResult> MyInvoices([FromQuery] GetMyInvoicesQuery query)
         {
-            var query = new GetMyInvoicesQuery();
             var result = await _mediator.Send(query);
 
             return Ok(result);

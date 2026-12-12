@@ -1,9 +1,7 @@
 ﻿using KooliProjekt.Application.Data;
 using KooliProjekt.Application.Dto;
 using MediatR;
-using System;
 using System.Collections.Generic;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
@@ -22,10 +20,54 @@ namespace KooliProjekt.Application.Features.Public
 
         public async Task<List<CarDto>> Handle(GetAvailableCarsQuery request, CancellationToken cancellationToken)
         {
-            return await _context.Cars
+            var query = _context.Cars
                 .Where(x => !x.IsReserved)
-                .Include(x => x.CarModel)
-                    .ThenInclude(x => x.CarManufacturer)
+                .AsQueryable();
+
+            if (request.CarModelId.HasValue)
+            {
+                query = query.Where(x => x.CarModelId == request.CarModelId.Value);
+            }
+
+            if (request.CarManufacturerId.HasValue)
+            {
+                query = query.Where(x => x.CarModel.CarManufacturerId == request.CarManufacturerId.Value);
+            }
+
+            if (!string.IsNullOrWhiteSpace(request.Name))
+            {
+                query = query.Where(x => x.CarModel.Name.Contains(request.Name.Trim()));
+            }
+
+            if (request.TimePriceFrom.HasValue)
+            {
+                query = query.Where(x => x.CarModel.TimePrice >= request.TimePriceFrom.Value);
+            }
+
+            if (request.TimePriceTo.HasValue)
+            {
+                query = query.Where(x => x.CarModel.TimePrice <= request.TimePriceTo.Value);
+            }
+
+            if (request.KmPriceFrom.HasValue)
+            {
+                query = query.Where(x => x.CarModel.KmPrice >= request.KmPriceFrom.Value);
+            }
+
+            if (request.KmPriceTo.HasValue)
+            {
+                query = query.Where(x => x.CarModel.KmPrice <= request.KmPriceTo.Value);
+            }
+
+            if ((request.CarModelId.HasValue && request.CarModelId.Value <= 0) ||
+                (request.CarManufacturerId.HasValue && request.CarManufacturerId.Value <= 0) ||
+                (request.TimePriceFrom.HasValue && request.TimePriceTo.HasValue && request.TimePriceFrom > request.TimePriceTo) ||
+                (request.KmPriceFrom.HasValue && request.KmPriceTo.HasValue && request.KmPriceFrom > request.KmPriceTo))
+            {
+                return new List<CarDto>();
+            }
+
+            return await query
                 .Select(x => new CarDto
                 {
                     Id = x.Id,
